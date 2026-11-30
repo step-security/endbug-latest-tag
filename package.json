@@ -6,10 +6,10 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "ncc build src/action.ts --minify -o dist",
-    "lint": "gts lint",
-    "fix": "gts fix",
+    "lint": "eslint \"**/*.ts\" \"**/*.js\" --no-error-on-unmatched-pattern",
+    "fix": "eslint --fix \"**/*.ts\" \"**/*.js\" --no-error-on-unmatched-pattern",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "clean": "gts clean"
+    "clean": "rimraf lib"
   },
   "repository": {
     "type": "git",
@@ -23,14 +23,20 @@
   },
   "homepage": "https://github.com/step-security/endbug-latest-tag#readme",
   "dependencies": {
-    "@actions/core": "^1.11.1",
+    "@actions/core": "^2.0.3",
     "axios": "^1.21.1"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "^8.3.0",
-    "@vercel/ncc": "^0.38.2",
-    "gts": "^5.3.1",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vercel/ncc": "^0.45.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-n": "^15.7.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
     "typescript": "^5.4.3"
   },
   "engines": {
